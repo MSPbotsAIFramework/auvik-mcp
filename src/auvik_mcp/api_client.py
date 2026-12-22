@@ -142,11 +142,18 @@ class AuvikClient:
         path: str,
         params: dict[str, Any] | None = None,
         body: Any = None,
+        *,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        **_unused: Any,
     ) -> Any:
+        """Generic call; spec-generated tools pass json_body and the spec path ("/v1/...")."""
+        if json_body is not None and body is None:
+            body = json_body
         http = self._http or _get_shared_http_client()
         url = f"{self.base_url}{path}"
         query = {k: _param_value(v) for k, v in (params or {}).items() if v is not None}
-        headers = self._headers()
+        headers = {**(headers or {}), **self._headers()}
         if body is not None:
             headers["Content-Type"] = "application/vnd.api+json"
 
