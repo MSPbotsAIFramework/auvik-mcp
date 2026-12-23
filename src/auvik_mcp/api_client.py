@@ -86,15 +86,37 @@ def classify_status(status_code: int) -> tuple[str, bool]:
     return "upstream_error", True
 
 
+# A write that failed this way never reached the vendor; any other failure without an answer may have.
+_NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
+
+
 class AuvikError(Exception):
-    def __init__(self, status_code: int, message: str):
+    """``write`` marks a failed change: it is never reported as retryable."""
+
+    def __init__(self, status_code: int, message: str, *, write: bool = False):
         self.status_code = status_code
         self.message = message
+        self.write = write
         super().__init__(f"Auvik API error {status_code}: {message}")
 
     def to_envelope(self) -> str:
         code, retryable = classify_status(self.status_code)
-        return error_envelope(code, self.message, retryable)
+        return error_envelope(code, self.message, retryable and not self.write)
+
+
+def _write_error(status_code: int, *, sent: bool = True, detail: str = "") -> AuvikError:
+    """The error for a change that got no clear answer. It is sent once and never again (T-862)."""
+    if not sent:
+        return AuvikError(0, "Could not connect to Auvik. The request was not sent.", write=True)
+    what = f"Auvik answered HTTP {status_code}" if status_code else "Auvik did not answer"
+    if detail:
+        what += f" ({detail[:300]})"
+    return AuvikError(
+        status_code,
+        f"Result unknown: {what}. The change may already have been carried out. "
+        "Check in Auvik first; do not run it again before that.",
+        write=True,
+    )
 
 
 @dataclass(frozen=True)
@@ -182,7 +204,9 @@ class AuvikClient:
                 attempt,
             )
 
-            retryable = status == 0 or status in _RETRYABLE_STATUS
+            # A change is sent once: after a timeout or a 5xx Auvik may already have done it.
+            write = method != "GET"
+            retryable = not write and (status == 0 or status in _RETRYABLE_STATUS)
             if retryable and attempt < _MAX_RETRIES:
                 delay = _retry_delay(resp, attempt)
                 if time.monotonic() - started + delay < _CALL_BUDGET_SECONDS:
@@ -191,10 +215,14 @@ class AuvikClient:
                     continue
 
             if error is not None:
+                if write:
+                    raise _write_error(0, sent=not isinstance(exc, _NOT_SENT)) from exc
                 raise error from exc
             assert resp is not None
             if resp.status_code >= 400:
-                raise AuvikError(resp.status_code, _error_message(resp))
+                if write and (resp.status_code >= 500 or resp.status_code == 408):
+                    raise _write_error(resp.status_code, detail=_error_message(resp))
+                raise AuvikError(resp.status_code, _error_message(resp), write=write)
             return _parse_body(resp)
 
 
