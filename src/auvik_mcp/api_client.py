@@ -93,21 +93,27 @@ _NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 class AuvikError(Exception):
     """``write`` marks a failed change: it is never reported as retryable."""
 
-    def __init__(self, status_code: int, message: str, *, write: bool = False):
+    def __init__(self, status_code: int, message: str, *, write: bool = False, refused: bool | None = None):
         self.status_code = status_code
         self.message = message
         self.write = write
+        # True when Auvik is known not to have changed anything (a refusal or a request never sent)
+        self.refused = refused
         super().__init__(f"Auvik API error {status_code}: {message}")
 
+    @property
+    def retryable(self) -> bool:
+        # A 429 means the change was not carried out, so it can be sent again; any other failed change is not retried.
+        return classify_status(self.status_code)[1] and (not self.write or self.status_code == 429)
+
     def to_envelope(self) -> str:
-        code, retryable = classify_status(self.status_code)
-        return error_envelope(code, self.message, retryable and not self.write)
+        return error_envelope(classify_status(self.status_code)[0], self.message, self.retryable)
 
 
 def _write_error(status_code: int, *, sent: bool = True, detail: str = "") -> AuvikError:
     """The error for a change that got no clear answer. It is sent once and never again (T-862)."""
     if not sent:
-        return AuvikError(0, "Could not connect to Auvik. The request was not sent.", write=True)
+        return AuvikError(0, "Could not connect to Auvik. The request was not sent.", write=True, refused=True)
     what = f"Auvik answered HTTP {status_code}" if status_code else "Auvik did not answer"
     if detail:
         what += f" ({detail[:300]})"
@@ -116,7 +122,11 @@ def _write_error(status_code: int, *, sent: bool = True, detail: str = "") -> Au
         f"Result unknown: {what}. The change may already have been carried out. "
         "Check in Auvik first; do not run it again before that.",
         write=True,
+        refused=False,
     )
+
+
+_RATE_LIMITED = "Not carried out: Auvik is rate limiting. Wait a moment, then send it again."
 
 
 @dataclass(frozen=True)
@@ -167,6 +177,7 @@ class AuvikClient:
         *,
         json_body: Any = None,
         headers: dict[str, str] | None = None,
+        strict_write: bool = False,
         **_unused: Any,
     ) -> Any:
         """Generic call; spec-generated tools pass json_body and the spec path ("/v1/...")."""
@@ -223,7 +234,17 @@ class AuvikClient:
             if resp.status_code >= 400 or (write and resp.status_code >= 300):
                 if write and (resp.status_code >= 500 or resp.status_code == 408 or resp.status_code < 400):
                     raise _write_error(resp.status_code, detail=_error_message(resp))
-                raise AuvikError(resp.status_code, _error_message(resp), write=write)
+                if write and resp.status_code == 429:
+                    raise AuvikError(429, _RATE_LIMITED, write=True, refused=True)
+                raise AuvikError(resp.status_code, _error_message(resp), write=write, refused=True if write else None)
+            if write and strict_write:  # generated change tools: only a clear answer confirms the change
+                if resp.status_code == 204:
+                    return {"no_content": True}  # tells an empty 204 (done) from an empty 200 (not a confirmation)
+                if resp.content:
+                    try:
+                        resp.json()
+                    except ValueError:
+                        raise _write_error(resp.status_code, detail="the answer was not JSON")
             return _parse_body(resp)
 
 

@@ -56,8 +56,10 @@ async def test_unclear_write_is_sent_once_and_says_so(upstream, outcome, write):
 async def test_refused_or_never_sent_is_not_called_unclear(upstream, outcome, write):
     error = await failure(upstream(outcome), write)
     assert len(upstream.seen) == 1
-    assert error["retryable"] is False
+    assert error["retryable"] is (outcome == 429)  # a 429 was not carried out, so it may be sent again
     assert "may already" not in error["message"]
+    if outcome == 429:
+        assert "Not carried out" in error["message"] and "send it again" in error["message"]
 
 
 @pytest.mark.asyncio
