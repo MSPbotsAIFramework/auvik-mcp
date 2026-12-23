@@ -17,7 +17,7 @@ def test_dropped_keys_never_leave_at_any_depth(monkeypatch):
     monkeypatch.setattr(generated, "DROP_FIELDS", generated.DROP_FIELDS | {"weblink"})
     for key in sorted(generated.DROP_FIELDS):
         for name in (key, key.upper()):
-            out = generated.render({"rows": [{"id": 1, name: "SECRET", "in": {name: {"x": "SECRET"}}}], name: "SECRET"})
+            out = generated.render({"rows": [{"id": 1, name: "SECRET", "in": {name: {"x": "SECRET"}}}], name: "SECRET"}, True)
             assert json.loads(out) == {"rows": [{"id": 1}]}
 
 

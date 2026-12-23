@@ -2,6 +2,15 @@
 SPEC_VERSION = 'v1'
 # No live vendor account has called these tools yet; their descriptions say so. Set to False once they have been tested.
 UNTESTED = True
+# Response keys never returned. Device backups hold the configuration text (it carries passwords, SNMP communities and keys);
+# the ASM keys are the credential and contract data of an application.
+DROP_FIELDS = ('configuration', 'accessData', 'contracts', 'credentials', 'password', 'secret', 'apiKey', 'token')
+# What a changing tool does and whether it can be undone.
+EFFECTS = {
+    'auvik_alert_dismiss_single': 'Marks that one alert as dismissed in Auvik for every user of the account; nothing else changes. '
+                                  'Auvik has no public call to undo a dismissal, so treat it as not recoverable; the alert stays '
+                                  'readable in the alert history. Only run it when asked to dismiss that alert ID.',
+}
 OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/device/info',
@@ -2792,7 +2801,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
               'req': False,
               'type': 'string',
               'item': None,
-              'enum': ['all', 'breaches', 'users', 'contracts', 'publisher', 'accessData'],
+              'enum': ['breaches', 'publisher'],
               'csv': False,
               'desc': 'Use to include extended details of the application or of its related objects.'},
              {'py': 'page_first',
@@ -2918,7 +2927,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
               'req': False,
               'type': 'string',
               'item': None,
-              'enum': ['users', 'applications'],
+              'enum': ['applications'],
               'csv': False,
               'desc': 'Use to include extended details of the security log or of its related objects.'},
              {'py': 'filter_query_date',
