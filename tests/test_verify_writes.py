@@ -35,19 +35,18 @@ def _nosleep(monkeypatch):
     monkeypatch.setattr(api.asyncio, "sleep", f)
 
 
-def test_default_register_has_no_write_or_restricted():
+def test_default_register_lists_every_class():
     m = FastMCP("t")
     G.register(m, lambda: None, check_grant=lambda n: True)
     names = {t.name for t in m._tool_manager.list_tools()}
-    assert len(names) == 28
-    assert not [o for o in OPS if o["cls"] != "read" and o["name"] in names]
+    assert {o["name"] for o in OPS} == names
 
 
-def test_server_does_not_list_prepared_tools():
+def test_server_lists_every_class():
     from auvik_mcp import server
     s = server.create_mcp_server(check_grant=lambda n: True)
     names = {t.name for t in s._tool_manager.list_tools()}
-    assert DISMISS not in names and "auvik_read_single_configuration" not in names
+    assert {DISMISS, "auvik_read_single_configuration"} <= names
 
 
 @pytest.mark.asyncio
@@ -133,8 +132,8 @@ async def test_html_200_not_confirmation():
 
 @pytest.mark.asyncio
 async def test_old_tool_empty_answers_keep_head_shape():
-    assert json.loads(await call(_mcp(lambda r: httpx.Response(204)), "auvik_read_multiple_entity_note", {})) == {"ok": True}
-    assert json.loads(await call(_mcp(lambda r: httpx.Response(204)), "auvik_read_multiple_device_info", {})) == {"ok": True}
+    assert json.loads(await call(_mcp(lambda r: httpx.Response(204)), "auvik_read_multiple_entity_note", {}))["empty"] is True
+    assert json.loads(await call(_mcp(lambda r: httpx.Response(204)), "auvik_read_multiple_device_info", {}))["empty"] is True
     from auvik_mcp.tools import raw
     m = FastMCP("t")
     http = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(204)))
@@ -205,7 +204,7 @@ async def test_served_read_response_difference_vs_head_sample():
     body = {"data": [{"id": "1", "type": "deviceInfo", "attributes": {"deviceName": "sw", "token": "T"}}],
             "links": {"self": "https://x/a", "next": "https://x/b?page[after]=Q"}}
     out = await call(_mcp(lambda r: httpx.Response(200, json=body)), "auvik_read_multiple_device_info", {})
-    assert json.loads(out)["data"][0]["attributes"] == {"deviceName": "sw", "token": "T"}
+    assert json.loads(out)["data"][0]["attributes"] == {"deviceName": "sw"}  # token is withheld on every generated tool
     assert json.loads(out)["links"]["self"] == "https://x/a"
     assert "page_after=Q" in json.loads(out)["paging"]
 

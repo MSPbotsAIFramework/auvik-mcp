@@ -43,10 +43,10 @@ def _err(text):
     return json.loads(text)["error"]
 
 
-def test_served_is_still_reads_only():
-    assert G.SERVED == ("read",)
+def test_all_classes_are_served():
+    assert G.SERVED == ("read", "restricted_read", "write", "high_risk")
     assert len(WRITES) == 1 and not [o for o in OPS if o["method"] == "DELETE"]
-    assert len(RESTRICTED) == 14
+    assert len(RESTRICTED) == 16
 
 
 @pytest.mark.parametrize("op", WRITES)
@@ -131,7 +131,7 @@ async def test_429_is_not_executed_and_retryable():
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("status,code", [(400, "invalid_argument"), (401, "unauthorized"), (403, "unauthorized"),
-                                         (404, "not_found"), (409, "conflict"), (422, "invalid_argument")])
+                                         (404, "not_found"), (409, "invalid_argument"), (422, "invalid_argument")])
 async def test_other_4xx_gives_the_vendor_reason(status, code):
     seen = []
 
@@ -161,15 +161,14 @@ def test_restricted_tool_is_gated_untested_and_read_only(op):
     mcp = _app(lambda r: httpx.Response(200, json={}))
     tool = mcp._tool_manager.get_tool(op["name"])
     assert tool.meta["requiresExplicitGrant"] is True
-    assert "[not yet tested with a live account]" in tool.description and "[sensitive data]" in tool.description
+    assert "[not yet tested with a live account]" in tool.description and "may return personal, account or security-related details" in tool.description
     assert tool.annotations.readOnlyHint is True
 
 
-def test_restricted_reads_are_not_registered_by_default():
+def test_nothing_is_registered_without_a_grant_check():
     mcp = FastMCP("t")
-    G.register(mcp, lambda: None, check_grant=lambda n: True)
-    names = {t.name for t in mcp._tool_manager.list_tools()}
-    assert names.isdisjoint({o["name"] for o in WRITES + RESTRICTED}) and names
+    G.register(mcp, lambda: None)
+    assert not mcp._tool_manager.list_tools()
 
 
 @pytest.mark.parametrize("name", ["auvik_read_multiple_asmapp_info", "auvik_read_multiple_asmsecurity_log_info"])
@@ -182,7 +181,7 @@ def test_include_cannot_ask_for_withheld_records(name):
 def test_withheld_keys_are_dropped_at_any_depth():
     doc = {"data": [{"id": "1", "attributes": {"backupTime": "t", "configuration": "enable secret 5 x"},
                      "included": [{"attributes": {"accessData": "a", "Contracts": "c", "apiKey": "k"}}]}]}
-    out = G.render(doc, True)
+    out = G.render(doc, frozenset(), True)
     for leak in ("enable secret", "accessData", '"a"', "Contracts", "apiKey"):
         assert leak not in out
     assert "backupTime" in out

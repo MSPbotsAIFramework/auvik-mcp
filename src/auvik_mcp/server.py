@@ -169,5 +169,8 @@ def create_mcp_server(settings: Settings | None = None, check_grant=None) -> Fas
     from .tools import generated, generated_shape
 
     generated.register(mcp, client_factory, check_grant=check_grant, shape=generated_shape.shape)
+    from .tools import reveal
+
+    reveal.register(mcp, client_factory, check_grant=check_grant)
 
     return mcp

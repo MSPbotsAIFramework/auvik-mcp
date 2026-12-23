@@ -12,7 +12,7 @@ def shape(op: dict, kw: dict, data: Any) -> str | None:
     pages = any(p["py"] == "page_first" for p in op["params"])
     cursor = next_cursor(data)
     rows = data.get("data")
-    out = json.loads(G.render(data, op["cls"] != "read"))
+    out = json.loads(G.render(data, frozenset(p["py"] for p in op["params"]), strict=not (G.DROP_STRICT_ONLY and op["cls"] == "read")))
     cut = (out.get("truncated") is True and "partial" in out) or (isinstance(rows, list) and len(rows) > G.MAX_ITEMS)
     notes = []
     if cut and pages:
