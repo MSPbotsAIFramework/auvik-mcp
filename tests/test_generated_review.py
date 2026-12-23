@@ -10,7 +10,7 @@ READS = [op for op in OPS if op["cls"] == "read"]
 
 
 def test_number_of_served_reads():
-    assert len(READS) == 29
+    assert len(READS) == 28
 
 
 def test_dropped_keys_never_leave_at_any_depth(monkeypatch):

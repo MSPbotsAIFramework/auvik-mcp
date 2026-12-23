@@ -6,10 +6,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/device/info',
   'cls': 'read',
-  'summary': 'Read Multiple Devices’ Info. Use the Read Multiple Devices’ Info API to pull the collected information about the various '
-             'devices Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read against.<br> <br> '
-             'To find the client IDs, run the <a href="#operation/readMultipleTenants">Read Multiple Tenants API.</a><br> <br> Looking at '
-             'the detail screen…',
+  'summary': 'Read Multiple Devices’ Info. Use the Read Multiple Devices’ Info API to pull the collected information about the various devices Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_networks',
               'wire': 'filter[networks]',
               'loc': 'query',
@@ -152,10 +149,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/device/info/{id}',
   'cls': 'read',
-  'summary': 'Read a Single Device’s Info. Use the Read Single Device’s Info API to pull the collected information about a specific device '
-             'Auvik has discovered. You’ll need the device ID for the specific device.<br> <br> To find the device IDs, run the <a '
-             'href="#operation/readMultipleDeviceInfo">Read Multiple Devices API</a>.<br> <br> Looking at the detail screen on the right, '
-             'click cURL to see the…',
+  'summary': 'Read a Single Device’s Info. Use the Read Single Device’s Info API to pull the collected information about a specific device Auvik has discovered. You’ll need the device ID for the specific device. To find the device IDs, run the Read Multiple Devices API.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -190,10 +184,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/device/detail',
   'cls': 'read',
-  'summary': 'Read Multiple Devices’ Details. Use the Read Multiple Devices’ Details API to pull extra collected information about the '
-             'various devices Auvik has discovered not already included in the Device Info API. You’ll need the client IDs for the clients '
-             'you want to run the multiple read against.<br> <br> To find the client IDs, run the <a '
-             'href="#operation/readMultipleTenants">Read Multiple Tenant…',
+  'summary': 'Read Multiple Devices’ Details. Use the Read Multiple Devices’ Details API to pull extra collected information about the various devices Auvik has discovered not already included in the Device Info API. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_manage_status',
               'wire': 'filter[manageStatus]',
               'loc': 'query',
@@ -299,10 +290,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/device/detail/extended',
   'cls': 'read',
-  'summary': 'Read Multiple Devices’ Extended Details. Use the Read Multiple Devices’ Extended Details API to get many devices’ extended '
-             'details. Many device types have information collected and tracked by Auvik that are unique to that device type. Use this '
-             'endpoint to access such information for a given device. You’ll need the client IDs for the clients you want to run the '
-             'multiple read against.<br> <br> To fi…',
+  'summary': 'Read Multiple Devices’ Extended Details. Use the Read Multiple Devices’ Extended Details API to get many devices’ extended details. Many device types have information collected and tracked by Auvik that are unique to that device type. Use this endpoint to access such information for a given device. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_device_type',
               'wire': 'filter[deviceType]',
               'loc': 'query',
@@ -390,10 +378,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/device/detail/extended/{id}',
   'cls': 'read',
-  'summary': 'Read a Single Device’s Extended Details. Use the Read Single Device’s Extended Details API to get a device’s extended '
-             'details. Many device types have information collected and tracked by Auvik that are unique to that device type. Use this '
-             'endpoint to access such information for a given device.<br> <br> To find the device IDs, run the <a '
-             'href="#operation/readMultipleDeviceInfo">Read Multiple Device…',
+  'summary': 'Read a Single Device’s Extended Details. Use the Read Single Device’s Extended Details API to get a device’s extended details. Many device types have information collected and tracked by Auvik that are unique to that device type. Use this endpoint to access such information for a given device. To find the device IDs, run the Read Multiple Devices API.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -409,10 +394,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/device/warranty',
   'cls': 'read',
-  'summary': 'Read Multiple Devices’ Warranty Info. Use the Read Multiple Devices’ Warranty API to pull the collected warranty information '
-             'about the various devices Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read '
-             'against.<br> <br> To find the client IDs, run the <a href="#operation/readMultipleTenants">Read Multiple Tenants '
-             'API.</a><br> <br> Looking at the d…',
+  'summary': 'Read Multiple Devices’ Warranty Info. Use the Read Multiple Devices’ Warranty API to pull the collected warranty information about the various devices Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_covered_under_warranty',
               'wire': 'filter[coveredUnderWarranty]',
               'loc': 'query',
@@ -482,10 +464,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/device/lifecycle',
   'cls': 'read',
-  'summary': 'Read Multiple Devices’ Lifecycle Info. Use the Read Multiple Devices’ Lifecycle API to pull the collected lifecycle '
-             'information about the various devices Auvik has discovered. You’ll need the client IDs for the clients you want to run the '
-             'multiple read against.<br> <br> To find the client IDs, run the <a href="#operation/readMultipleTenants">Read Multiple '
-             'Tenants API.</a><br> <br> Looking at the…',
+  'summary': 'Read Multiple Devices’ Lifecycle Info. Use the Read Multiple Devices’ Lifecycle API to pull the collected lifecycle information about the various devices Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_sales_availability',
               'wire': 'filter[salesAvailability]',
               'loc': 'query',
@@ -573,10 +552,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/configuration',
   'cls': 'restricted_read',
-  'summary': 'Read Multiple Device Configurations. Use the Read Multiple Device Configuration API to pull all device configurations. '
-             'You’ll need the client IDs for the clients you want to run the multiple read against.<br> <br> To find the client IDs, run '
-             'the <a href="#operation/readMultipleTenants">Read Multiple Tenants API.</a><br> <br> Looking at the detail screen on the '
-             'right, click cURL to see the comm…',
+  'summary': 'Read Multiple Device Configurations. Use the Read Multiple Device Configuration API to pull all device configurations. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_device_id',
               'wire': 'filter[deviceId]',
               'loc': 'query',
@@ -665,10 +641,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/configuration/{id}',
   'cls': 'restricted_read',
-  'summary': 'Read a Single Device Configuration. Use the Read Single Device Configuration API to pull a single device configuration. '
-             'You’ll need the client IDs for the clients you want to run the multiple read against.<br> <br> To find the client IDs, run '
-             'the <a href="#operation/readMultipleTenants">Read Multiple Tenants API.</a><br> <br> Looking at the detail screen on the '
-             'right, click cURL to see the co…',
+  'summary': 'Read a Single Device Configuration. Use the Read Single Device Configuration API to pull a single device configuration. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -684,10 +657,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/network/info',
   'cls': 'read',
-  'summary': 'Read Multiple Networks’ Info. Use the Read Multiple Networks’ Info API to pull the collected information about the various '
-             'networks Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read against.<br> '
-             '<br> To find the client IDs, run the <a href="#operation/readMultipleTenants">Read Multiple Tenants API.</a><br> <br> '
-             'Looking at the detail scree…',
+  'summary': 'Read Multiple Networks’ Info. Use the Read Multiple Networks’ Info API to pull the collected information about the various networks Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_network_type',
               'wire': 'filter[networkType]',
               'loc': 'query',
@@ -794,10 +764,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/network/info/{id}',
   'cls': 'read',
-  'summary': 'Read a Single Network’s Info. Use the Read Single Network’s Info API to pull the collected information about a specific '
-             'network Auvik has discovered. You’ll need the network ID for the specific network.<br> <br> To find the network IDs, run the '
-             '<a href="#operations/readMultipleNetworkInfo">Read Multiple Networks’ Info API</a>.<br> <br> Looking at the detail screen on '
-             'the right, click cU…',
+  'summary': 'Read a Single Network’s Info. Use the Read Single Network’s Info API to pull the collected information about a specific network Auvik has discovered. You’ll need the network ID for the specific network. To find the network IDs, run the Read Multiple Networks’ Info API.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -832,10 +799,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/network/detail',
   'cls': 'read',
-  'summary': 'Read Multiple Networks’ Details. Use the Read Multiple Networks’ Details API to pull extra collected information about the '
-             'various networks Auvik has discovered not already included in the Network Info API. You’ll need the client IDs for the '
-             'clients you want to run the multiple read against.<br> <br> To find the client IDs, run the <a '
-             'href="#operation/readMultipleTenants">Read Multiple Ten…',
+  'summary': 'Read Multiple Networks’ Details. Use the Read Multiple Networks’ Details API to pull extra collected information about the various networks Auvik has discovered not already included in the Network Info API. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_network_type',
               'wire': 'filter[networkType]',
               'loc': 'query',
@@ -932,10 +896,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/network/detail/{id}',
   'cls': 'read',
-  'summary': 'Read a Single Network’s Details. Use the Read Single Networks’s Details API to pull extra collected information about a '
-             'specific network Auvik has discovered not already included in the network Info API. You’ll need the network ID for the '
-             'specific network.<br> <br> To find the network IDs, run the <a href="#operations/readMultipleNetworkInfo">Read Multiple '
-             'Networks API</a>.<br> <br> Lookin…',
+  'summary': 'Read a Single Network’s Details. Use the Read Single Networks’s Details API to pull extra collected information about a specific network Auvik has discovered not already included in the network Info API. You’ll need the network ID for the specific network. To find the network IDs, run the Read Multiple Networks API.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -951,10 +912,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/interface/info',
   'cls': 'read',
-  'summary': 'Read Multiple Interfaces Info. Use the Read Multiple Interfaces Info API to pull the collected information about the various '
-             'device interfaces Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read '
-             'against.<br> <br> To find the client IDs, run the <a href="#operation/readMultipleTenants">Read Multiple Tenants '
-             'API.</a><br> <br> Looking at the de…',
+  'summary': 'Read Multiple Interfaces Info. Use the Read Multiple Interfaces Info API to pull the collected information about the various device interfaces Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_interface_type',
               'wire': 'filter[interfaceType]',
               'loc': 'query',
@@ -1080,10 +1038,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/interface/info/{id}',
   'cls': 'read',
-  'summary': 'Read a Single Interfaces Info. Use the Read Single Interface Info API to pull the collected information about a specific '
-             'device interface Auvik has discovered. You’ll need the interface ID for the specific interface.<br> <br> To find the '
-             'interface IDs, run the <a href="#operation/readMultipleInterfaceInfo">Read Multiple Interfaces Info API</a>.<br> <br> '
-             'Looking at the detail screen on th…',
+  'summary': 'Read a Single Interfaces Info. Use the Read Single Interface Info API to pull the collected information about a specific device interface Auvik has discovered. You’ll need the interface ID for the specific interface. To find the interface IDs, run the Read Multiple Interfaces Info API.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1099,10 +1054,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/component/info',
   'cls': 'read',
-  'summary': 'Read Multiple Components’ Info. Use the Read Multiple Components’ Info API to pull collected information about various '
-             'device components Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read '
-             'against.<br> <br> To find the client IDs, run the <a href="#operation/readMultipleTenants">Read Multiple Tenants '
-             'API.</a><br> <br> Looking at the detail sc…',
+  'summary': 'Read Multiple Components’ Info. Use the Read Multiple Components’ Info API to pull collected information about various device components Auvik has discovered. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_modified_after',
               'wire': 'filter[modifiedAfter]',
               'loc': 'query',
@@ -1190,10 +1142,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/component/info/{id}',
   'cls': 'read',
-  'summary': 'Read a Single Component’s Info. Use the Read Single Component’s Info API to pull collected information about a specific '
-             'device component Auvik has discovered. You’ll need the component ID you want audit detail for.<br> <br> To find the '
-             'component IDs, run the <a href="#operation/readMultipleComponentInfo">Read Multiple Components’ Info API</a>.<br> <br> '
-             'Looking at the detail screen on the…',
+  'summary': 'Read a Single Component’s Info. Use the Read Single Component’s Info API to pull collected information about a specific device component Auvik has discovered. You’ll need the component ID you want audit detail for. To find the component IDs, run the Read Multiple Components’ Info API.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1209,10 +1158,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/entity/note',
   'cls': 'restricted_read',
-  'summary': 'Read Multiple Entity Notes. Use the Read Multiple Entity Notes API pull information about multiple entity notes. You’ll need '
-             'the client IDs for the clients you want to run the multiple read against.<br> <br> To find the client IDs, run the <a '
-             'href="#operation/readMultipleTenants">Read Multiple Tenants API.</a><br> <br> Looking at the detail screen on the right, '
-             'click cURL to see the c…',
+  'summary': 'Read Multiple Entity Notes. Use the Read Multiple Entity Notes API pull information about multiple entity notes. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_entity_id',
               'wire': 'filter[entityId]',
               'loc': 'query',
@@ -1309,10 +1255,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/entity/note/{id}',
   'cls': 'restricted_read',
-  'summary': 'Read a Single Entity Note. Use the Read Single Entity Note API to pull the information about a specific entity note. You’ll '
-             'need the entity note ID for the specific entity note.<br> <br> To find the note IDs the <a '
-             'href="#operation/readMultipleEntityNote">Read Multiple Entity Notes API</a>.<br> <br> Looking at the detail screen on the '
-             'right, click cURL to see the command that will be…',
+  'summary': 'Read a Single Entity Note. Use the Read Single Entity Note API to pull the information about a specific entity note. You’ll need the entity note ID for the specific entity note. To find the note IDs the Read Multiple Entity Notes API.',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1328,10 +1271,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/entity/audit',
   'cls': 'restricted_read',
-  'summary': 'Read Multiple Entity Audits. Use the Read Multiple Entity Audits API pull information about multiple entity audits for you '
-             'clients. You’ll need the client IDs for the clients you want to run the multiple read against.<br> <br> To find the client '
-             'IDs, run the <a href="#operation/readMultipleTenants">Read Multiple Tenants API.</a><br> <br> Looking at the detail screen '
-             'on the right, click…',
+  'summary': 'Read Multiple Entity Audits. Use the Read Multiple Entity Audits API pull information about multiple entity audits for you clients. You’ll need the client IDs for the clients you want to run the multiple read against. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_user',
               'wire': 'filter[user]',
               'loc': 'query',
@@ -1419,10 +1359,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/entity/audit/{id}',
   'cls': 'restricted_read',
-  'summary': 'Read a Single Entity Audit. Use the Single Multiple Entity Audit API pull information about a single entity audit. You’ll '
-             'need the audit entry ID for the specific audit.<br> <br> To find the audit ID, run the <a '
-             'href="#operation/readMultipleEntityAudit">Read Multiple Entity Audits API</a><br> <br> Looking at the detail screen on the '
-             'right, click cURL to see the command that will be us…',
+  'summary': 'Read a Single Entity Audit. Use the Single Multiple Entity Audit API pull information about a single entity audit. You’ll need the audit entry ID for the specific audit. To find the audit ID, run the Read Multiple Entity Audits API',
   'params': [{'py': 'id',
               'wire': 'id',
               'loc': 'path',
@@ -1438,10 +1375,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/tenants',
   'cls': 'read',
-  'summary': 'Read Multiple Tenants. Use the Read Multiple Tenants API to pull access detail about multiple multi-clients and clients '
-             'associated with your Auvik user account.<br> <br> Looking at the detail screen on the right, click cURL to see the command '
-             'that will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the following '
-             'parameters within…',
+  'summary': 'Read Multiple Tenants. Use the Read Multiple Tenants API to pull access detail about multiple multi-clients and clients associated with your Auvik user account.',
   'params': [],
   'body': None,
   'oid': 'readMultipleTenants'},
@@ -1449,10 +1383,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/tenants/detail',
   'cls': 'restricted_read',
-  'summary': 'Read Multiple Tenants Detail. Use the Read Multiple Tenants API to pull details for multiple multi-clients and clients '
-             'associated with your main Auvik account.<br> <br> Looking at the detail screen on the right, click cURL to see the command '
-             'that will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the following '
-             'parameters within the comm…',
+  'summary': 'Read Multiple Tenants Detail. Use the Read Multiple Tenants API to pull details for multiple multi-clients and clients associated with your main Auvik account.',
   'params': [{'py': 'tenant_domain_prefix',
               'wire': 'tenantDomainPrefix',
               'loc': 'query',
@@ -1477,10 +1408,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/alert/history/info',
   'cls': 'read',
-  'summary': 'Read Multiple Alerts’ Info. Use the Read Multiple Alerts’ Info API to pull the collected information about the various '
-             'alerts that Auvik has triggered.<br> <br> To find the client IDs, run the <a href="#operation/readMultipleTenants">Read '
-             'Multiple Tenants API</a>.<br> <br> Looking at the detail screen on the right, click cURL to see the command that will be '
-             'used. Click <b>Copy</b> to…',
+  'summary': 'Read Multiple Alerts’ Info. Use the Read Multiple Alerts’ Info API to pull the collected information about the various alerts that Auvik has triggered. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_alert_definition_id',
               'wire': 'filter[alertDefinitionId]',
               'loc': 'query',
@@ -1629,10 +1557,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/billing/usage/client',
   'cls': 'restricted_read',
-  'summary': 'Read Client Usage. Use the Read Client Usage API to pull a summary of a client’s (and client’s children if a multi-client) '
-             'usage for a given time range.<br> <br> To find the client IDs, run the <a href="#operation/readMultipleTenants">Read '
-             'Multiple Tenants API.</a><br> Looking at the detail screen on the right, click cURL to see the command that will be used. '
-             'Click <b>Copy</b…',
+  'summary': 'Read Client Usage. Use the Read Client Usage API to pull a summary of a client’s (and client’s children if a multi-client) usage for a given time range. To find the client IDs, run the Read Multiple Tenants API.',
   'params': [{'py': 'filter_from_date',
               'wire': 'filter[fromDate]',
               'loc': 'query',
@@ -1666,10 +1591,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/stat/device/{statId}',
   'cls': 'read',
-  'summary': 'Read Device Statistics. Use the Read Device Statistics API to fetch detailed statistics of a client’s (and client’s children '
-             'if a multi-client) devices for a given time range.<br> Looking at the detail screen on the right, click cURL to see the '
-             'command that will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the '
-             'following parameter…',
+  'summary': 'Read Device Statistics. Use the Read Device Statistics API to fetch detailed statistics of a client’s (and client’s children if a multi-client) devices for a given time range.',
   'params': [{'py': 'stat_id',
               'wire': 'statId',
               'loc': 'path',
@@ -1781,10 +1703,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/stat/deviceAvailability/{statId}',
   'cls': 'read',
-  'summary': 'Read Device Availability Statistics. Use the Read Device Availability Statistics API to fetch detailed availability '
-             'statistics of a client’s (and client’s children if a multi-client) devices for a given time range.<br> Looking at the detail '
-             'screen on the right, click cURL to see the command that will be used. Click <b>Copy</b> to copy the details of the command '
-             'to your clipboard. Be sure to ed…',
+  'summary': 'Read Device Availability Statistics. Use the Read Device Availability Statistics API to fetch detailed availability statistics of a client’s (and client’s children if a multi-client) devices for a given time range.',
   'params': [{'py': 'stat_id',
               'wire': 'statId',
               'loc': 'path',
@@ -1900,10 +1819,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/stat/service/{statId}',
   'cls': 'read',
-  'summary': 'Read Service Statistics. Use the Read Service Statistics API to fetch detailed statistics of a client’s (and client’s '
-             'children if a multi-client) services for a given time range.<br> Looking at the detail screen on the right, click cURL to '
-             'see the command that will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit '
-             'the following paramet…',
+  'summary': 'Read Service Statistics. Use the Read Service Statistics API to fetch detailed statistics of a client’s (and client’s children if a multi-client) services for a given time range.',
   'params': [{'py': 'stat_id',
               'wire': 'statId',
               'loc': 'path',
@@ -2000,10 +1916,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/stat/interface/{statId}',
   'cls': 'read',
-  'summary': "Read Interface Statistics. Use the Read Interface Statistics API to fetch detailed statistics of a client's (and client's "
-             'children if a multi-client) interfaces for a given time range.<br> Looking at the detail screen on the right, click cURL to '
-             'see the command that will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit '
-             'the following par…',
+  'summary': "Read Interface Statistics. Use the Read Interface Statistics API to fetch detailed statistics of a client's (and client's children if a multi-client) interfaces for a given time range.",
   'params': [{'py': 'stat_id',
               'wire': 'statId',
               'loc': 'path',
@@ -2147,10 +2060,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/stat/component/{componentType}/{statId}',
   'cls': 'read',
-  'summary': "Read Component Statistics. Use the Read Component Statistics API to fetch detailed statistics of a client's (and client's "
-             'children if a multi-client) components for a given time range.<br> Looking at the detail screen on the right, click cURL to '
-             'see the command that will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit '
-             'the following par…',
+  'summary': "Read Component Statistics. Use the Read Component Statistics API to fetch detailed statistics of a client's (and client's children if a multi-client) components for a given time range.",
   'params': [{'py': 'component_type',
               'wire': 'componentType',
               'loc': 'path',
@@ -2278,11 +2188,8 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_oid_statistics',
   'method': 'GET',
   'path': '/v1/stat/oid/{statId}',
-  'cls': 'read',
-  'summary': 'Read OID Statistics. Use the Read OID Statistics API to fetch the last recorded value of a monitored device OID.<br> Looking '
-             'at the detail screen on the right, click cURL to see the command that will be used. Click <b>Copy</b> to copy the details of '
-             'the command to your clipboard. Be sure to edit the following parameters within the command: <ul> <li><i>user@example.com</i> '
-             'shoul…',
+  'cls': 'restricted_read',
+  'summary': 'Read OID Statistics. Use the Read OID Statistics API to fetch the last recorded value of a monitored device OID.',
   'params': [{'py': 'stat_id',
               'wire': 'statId',
               'loc': 'path',
@@ -2370,10 +2277,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/settings/snmppoller',
   'cls': 'read',
-  'summary': 'Read Multiple SNMP Poller Settings. Use the Read Multiple SNMP Poller Settings API to pull the list of SNMP Poller Settings '
-             'configured in Auvik.<br> <br> Looking at the detail screen on the right, click cURL to see the command that will be used. '
-             'Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the following parameters within the '
-             'command: <ul> <li><i>user…',
+  'summary': 'Read Multiple SNMP Poller Settings. Use the Read Multiple SNMP Poller Settings API to pull the list of SNMP Poller Settings configured in Auvik.',
   'params': [{'py': 'tenants',
               'wire': 'tenants',
               'loc': 'query',
@@ -2497,10 +2401,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/settings/snmppoller/{snmpPollerSettingId}',
   'cls': 'read',
-  'summary': 'Read Single SNMP Poller Setting. Use the Read Single SNMP Poller Setting API to pull details of a specific SNMP Poller '
-             'Setting configured in Auvik.<br> <br> Looking at the detail screen on the right, click cURL to see the command that will be '
-             'used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the following parameters '
-             'within the command: <ul> <li><…',
+  'summary': 'Read Single SNMP Poller Setting. Use the Read Single SNMP Poller Setting API to pull details of a specific SNMP Poller Setting configured in Auvik.',
   'params': [{'py': 'snmp_poller_setting_id',
               'wire': 'snmpPollerSettingId',
               'loc': 'path',
@@ -2516,10 +2417,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/settings/snmppoller/{snmpPollerSettingId}/devices',
   'cls': 'read',
-  'summary': "Read SNMP Poller Setting's Devices. Use Read SNMP Poller Setting's Devices API to pull the list of devices that apply to a "
-             'specific SNMP Poller Setting Id.<br> <br> Looking at the detail screen on the right, click cURL to see the command that will '
-             'be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the following parameters '
-             'within the command: <ul>…',
+  'summary': "Read SNMP Poller Setting's Devices. Use Read SNMP Poller Setting's Devices API to pull the list of devices that apply to a specific SNMP Poller Setting Id.",
   'params': [{'py': 'snmp_poller_setting_id',
               'wire': 'snmpPollerSettingId',
               'loc': 'path',
@@ -2634,10 +2532,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/stat/snmppoller/string',
   'cls': 'restricted_read',
-  'summary': "Read String SNMP Poller Setting's History. Use the Read SNMP Poller Setting's History API to fetch the list of historical "
-             'vaules for a SNMP Poller Setting.<br> <br> Looking at the detail screen on the right, click cURL to see the command that '
-             'will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the following '
-             'parameters within the command: <ul> <li><i>…',
+  'summary': "Read String SNMP Poller Setting's History. Use the Read SNMP Poller Setting's History API to fetch the list of historical vaules for a SNMP Poller Setting.",
   'params': [{'py': 'filter_from_time',
               'wire': 'filter[fromTime]',
               'loc': 'query',
@@ -2736,10 +2631,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/stat/snmppoller/int',
   'cls': 'read',
-  'summary': "Read Numeric SNMP Poller Setting's History. Use the Read SNMP Poller Setting's History API to fetch the list of historical "
-             'vaules for a SNMP Poller Setting.<br> <br> Looking at the detail screen on the right, click cURL to see the command that '
-             'will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the following '
-             'parameters within the command: <ul> <li><i>…',
+  'summary': "Read Numeric SNMP Poller Setting's History. Use the Read SNMP Poller Setting's History API to fetch the list of historical vaules for a SNMP Poller Setting.",
   'params': [{'py': 'filter_from_time',
               'wire': 'filter[fromTime]',
               'loc': 'query',
