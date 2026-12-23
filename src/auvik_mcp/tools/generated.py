@@ -21,6 +21,9 @@ from . import generated_ops as _gops
 # optional vendor-wide extra parameter on every tool, e.g. {"name": "organization_id", "kwarg": "organization_id", "desc": "..."};
 # passed to client.request(<kwarg>=value) when set.
 EXTRA_PARAM = getattr(_gops, "EXTRA_PARAM", None)
+# optional: response keys never returned, and whether no live account has called these tools yet
+DROP_FIELDS = frozenset(k.lower() for k in getattr(_gops, "DROP_FIELDS", ()))
+UNTESTED = getattr(_gops, "UNTESTED", False)
 
 # Classes that are registered at all. The header that opens gated tools can be set by any caller (explicit.py), so it is
 # no protection for tools that change data or return secrets: those stay out until something stronger decides (T-725).
@@ -40,10 +43,12 @@ def error_envelope(code: str, message: str, retryable: bool = False, status: int
 
 
 def slim(o: Any, depth: int = 0) -> Any:
-    """Drop empty values, cap long strings and lists so responses stay small."""
+    """Drop DROP_FIELDS and empty values, cap long strings and lists so responses stay small."""
     if isinstance(o, dict):
         out = {}
         for k, v in o.items():
+            if str(k).lower() in DROP_FIELDS:
+                continue
             v = slim(v, depth + 1)
             if v is None or v == "" or v == [] or v == {}:
                 continue
@@ -254,6 +259,8 @@ def register(mcp, client_factory, *, check_grant=None, existing=(), guard=None, 
         meta = {"category": "generated", "tags": ["generated", op["cls"]], "requiresExplicitGrant": gated}
         note = {"read": "", "restricted_read": " [sensitive data]", "write": " [write: needs confirm=true]",
                 "high_risk": " [high risk: needs confirm=true]"}[op["cls"]]
+        if UNTESTED:
+            note += " [not yet tested with a live account]"
         _add_tool(
             mcp,
             _build_fn(op, client_factory, check_grant, guard),

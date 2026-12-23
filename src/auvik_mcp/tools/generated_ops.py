@@ -1,5 +1,7 @@
 """Generated from the vendor OpenAPI spec by t725 gen_tools.py. Do not edit by hand."""
 SPEC_VERSION = 'v1'
+# No live vendor account has called these tools yet; their descriptions say so. Set to False once they have been tested.
+UNTESTED = True
 OPS = [{'name': 'auvik_read_multiple_device_info',
   'method': 'GET',
   'path': '/v1/inventory/device/info',
@@ -1206,7 +1208,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_multiple_entity_note',
   'method': 'GET',
   'path': '/v1/inventory/entity/note',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Read Multiple Entity Notes. Use the Read Multiple Entity Notes API pull information about multiple entity notes. You’ll need '
              'the client IDs for the clients you want to run the multiple read against.<br> <br> To find the client IDs, run the <a '
              'href="#operation/readMultipleTenants">Read Multiple Tenants API.</a><br> <br> Looking at the detail screen on the right, '
@@ -1306,7 +1308,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_single_entity_note',
   'method': 'GET',
   'path': '/v1/inventory/entity/note/{id}',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Read a Single Entity Note. Use the Read Single Entity Note API to pull the information about a specific entity note. You’ll '
              'need the entity note ID for the specific entity note.<br> <br> To find the note IDs the <a '
              'href="#operation/readMultipleEntityNote">Read Multiple Entity Notes API</a>.<br> <br> Looking at the detail screen on the '
@@ -1446,7 +1448,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_multiple_tenants_detail',
   'method': 'GET',
   'path': '/v1/tenants/detail',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Read Multiple Tenants Detail. Use the Read Multiple Tenants API to pull details for multiple multi-clients and clients '
              'associated with your main Auvik account.<br> <br> Looking at the detail screen on the right, click cURL to see the command '
              'that will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the following '
@@ -1626,7 +1628,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_client_usage',
   'method': 'GET',
   'path': '/v1/billing/usage/client',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': 'Read Client Usage. Use the Read Client Usage API to pull a summary of a client’s (and client’s children if a multi-client) '
              'usage for a given time range.<br> <br> To find the client IDs, run the <a href="#operation/readMultipleTenants">Read '
              'Multiple Tenants API.</a><br> Looking at the detail screen on the right, click cURL to see the command that will be used. '
@@ -2631,7 +2633,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_multiple_snmp_poller_setting_string_history',
   'method': 'GET',
   'path': '/v1/stat/snmppoller/string',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "Read String SNMP Poller Setting's History. Use the Read SNMP Poller Setting's History API to fetch the list of historical "
              'vaules for a SNMP Poller Setting.<br> <br> Looking at the detail screen on the right, click cURL to see the command that '
              'will be used. Click <b>Copy</b> to copy the details of the command to your clipboard. Be sure to edit the following '
@@ -2834,7 +2836,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_multiple_asmapp_info',
   'method': 'GET',
   'path': '/v1/asm/app/info',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "Read Multiple ASM Applications' Info. Use the Read Multiple ASM Applications' Info to retrieve the information related to "
              'the SaaS applications discovered within an ASM client deployment. This data includes the number of users of an application '
              'as well as key metadata such as whether the application is approved or unapproved.',
@@ -3005,7 +3007,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_multiple_asmsecurity_log_info',
   'method': 'GET',
   'path': '/v1/asm/securityLog/info',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "Read Multiple ASM Security Logs' Info. Use the Read Multiple ASM Security Logs' Info API to retrieve in depth information "
              'about the security logs within an Auvik SaaS Management client. Security logs include specific SaaS events, such as logins '
              'or downloads with timestamps for each event.',
@@ -3139,7 +3141,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_multiple_asmuser_info',
   'method': 'GET',
   'path': '/v1/asm/user/info',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "Read Multiple ASM Users' Info. Use the Read Multiple ASM Users' Info API to retrieve information about any monitored users "
              'that exist within a specific Auvik SaaS Management tenant. ASM user data includes core information about the SaaS '
              'applications a monitored user is using as well as which accounts a user is leveraging to log into those applications.',
@@ -3193,7 +3195,7 @@ OPS = [{'name': 'auvik_read_multiple_device_info',
  {'name': 'auvik_read_multiple_asmlicense_info',
   'method': 'GET',
   'path': '/v1/asm/license/info',
-  'cls': 'read',
+  'cls': 'restricted_read',
   'summary': "Read Multiple ASM Licenses' Info. Use the Read Multiple ASM Licenses' Info endpoint to retrieve information about an "
              'application licenses discovered within an ASM client deployment. This data includes the license type and associated user '
              'email assigned to each license, alongside other key metadata such as last login time. To access this data, a SaaS Ops '
